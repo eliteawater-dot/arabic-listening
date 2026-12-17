@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>阿拉伯語聽力（二）自動播放</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#14110f);--card:light-dark(#fff,#1f1b18);--ink:light-dark(#1d1a17,#eee8e0);--mute:light-dark(#6b645c,#a59c92);--line:light-dark(#e6e0d7,#36302a);--acc:#b3261e;--acc2:light-dark(#f6e7e5,#3a1f1c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif}
+header{background:#1d1a17;color:#fff;padding:18px 16px}
+header h1{margin:0;font-size:clamp(22px,4vw,34px);line-height:1.1}
+header p{margin:6px 0 0;color:#cfc6bb;font-size:14px}
+main{max-width:1240px;margin:0 auto;padding:16px;display:grid;gap:16px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.stage{position:sticky;top:12px;align-self:start}
+@media(max-width:900px){.stage{position:static}}
+.screen{aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;position:relative}
+.screen video-js,.screen #yt,.screen iframe{width:100%!important;height:100%!important;position:absolute;inset:0}
+.hide{display:none!important}
+.now{margin:12px 0 4px}
+.now .ar{font:700 24px/1.5 "Noto Naskh Arabic",serif;direction:rtl;text-align:right}
+.now .zh{color:var(--mute)}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+button,select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.main{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute)}
+.status{font-size:14px;color:var(--mute);margin-top:8px}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li{background:var(--card);border:1px solid var(--line);border-radius:10px}
+li.on{border-color:var(--acc);background:var(--acc2)}
+.row{display:flex;gap:10px;align-items:center;padding:10px 12px;cursor:pointer}
+.wk{flex:none;font-size:13px;font-weight:700;color:var(--acc);width:3.2em}
+.t{flex:1}
+.t .ar{font:500 18px/1.5 "Noto Naskh Arabic",serif;direction:rtl;text-align:right}
+.t .zh{font-size:14px;color:var(--mute)}
+details{border-top:1px solid var(--line);padding:6px 12px 10px;font-size:14px}
+summary{cursor:pointer;color:var(--mute);min-height:32px;display:flex;align-items:center}
+details a{display:inline-block;margin:4px 12px 0 0;color:var(--acc);font-weight:700}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.big{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px;margin-top:10px}
+.big button{min-height:56px;font-size:18px;font-weight:700;padding:0 6px}
+.big #toggle{background:var(--acc);border-color:var(--acc);color:#fff}
+@media(max-width:900px){
+ header{padding:10px 14px}header p{display:none}header h1{font-size:18px}
+ main{padding:0 0 16px;gap:10px}
+ .stage{position:sticky;top:0;z-index:5;background:var(--bg);padding:0 10px 8px;border-bottom:1px solid var(--line);box-shadow:0 6px 12px -8px rgba(0,0,0,.35)}
+ .screen{border-radius:0;margin:0 -10px}
+ .now{margin:6px 0 0}.now .ar{font-size:19px;line-height:1.35}.now .zh{font-size:13px}
+ .ctrl{gap:6px;margin-top:6px}.ctrl button,.ctrl select{min-height:40px;font-size:15px;padding:0 10px}
+ .status{font-size:12px;margin-top:4px}
+ .stage .note{display:none}
+ #list{padding:0 10px}
+ li{scroll-margin-top:470px}
+}
+@media(max-width:900px) and (max-height:700px){.now .ar{display:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>阿拉伯語聽力（二）· 全學期聽力自動播放</h1>
+<p>政大 112-1 張景安老師課程大綱所列 22 段聽力，依週次連續播放</p>
+</header>
+<main>
+<section class="stage">
+  <div class="screen">
+    <video-js id="bc" data-account="5791558987001" data-player="mr3Tae5Qo" data-embed="default" controls playsinline class="vjs-fluid"></video-js>
+    <div id="yt" class="hide"></div>
+  </div>
+  <div class="now"><div class="ar" id="nowAr"></div><div class="zh" id="nowZh">按「從頭播放」開始</div></div>
+  <div class="big">
+    <button id="prev" aria-label="上一段">⏮ 上一段</button>
+    <button id="toggle" aria-label="暫停或繼續">⏯ 播放／暫停</button>
+    <button id="next" aria-label="下一段">下一段 ⏭</button>
+  </div>
+  <div class="ctrl">
+    <button class="main" id="playAll">▶ 從頭播放</button>
+    <label>速度 <select id="rate"><option>0.5</option><option>0.75</option><option>0.85</option><option selected>1</option><option>1.15</option><option>1.25</option><option>1.5</option></select></label>
+    <label>每段播放 <select id="rep"><option value="1">1 次</option><option value="2">2 次</option><option value="3">3 次</option><option value="5">5 次</option><option value="0">無限重複</option></select></label>
+    <button id="again">↺ 重播本段</button>
+  </div>
+  <div class="status" id="status"></div>
+  <p class="note">阿拉伯文稿、單字與練習題在半島電視台學習網原頁；「中文翻譯」以 Google 翻譯開啟原頁。兩者都在每段下方的「文稿與翻譯」中，開在新分頁，不會中斷播放。</p>
+</section>
+<section>
+  <ol id="list"></ol>
+</section>
+</main>
+<script>
+{
+const AJ='https://learning.aljazeera.net/en/';
+const items=[
+ [1,'تَشَرَّفْنَا','幸會（自我介紹）','bc','6200574523001','generallanguage/تشرفنا'],
+ [1,'لِـمَاذَا يَتَعَلَّمُونَ الْعَرَبِيَّةَ؟','為什麼學阿拉伯語？','bc','6200570078001','generallanguage/لماذا-يتعلمون-العربية'],
+ [2,'أُسْرَتِي','我的家庭','bc','6200577367001','generallanguage/أسرتي'],
+ [2,'في مَرْكَزِ تَعْلِيمِ اللُّغَةِ العَرَبِيَّةِ','在阿拉伯語教學中心','bc','6200576059001','generallanguage/في-مركز-تعليم-اللغة-العربية'],
+ [3,'كَيْفَ تُدِيرُ مِيزَانِيّةَ أُسْرَتِك؟','如何管理家庭預算？','bc','6200618975001','languageofmedia/كيف-تدير-ميزانية-أسرتك'],
+ [3,'شَقَّةٌ لِلْإِيجارِ','公寓出租','bc','6200570079001','languageofmedia/إيجار-شقة'],
+ [4,'جَوْزُ الهِنْدِ بِمَدينَةِ صَلالَة العُمانِيَّة','阿曼薩拉拉的椰子','bc','6200618678001','languageofmedia/جوز-الهند-بمدينة-صلالة-العمانية'],
+ [5,'أهْلًا بِكَ فِي مَطْعَمِ بَيْرُوت','歡迎光臨貝魯特餐廳','bc','6200578574001','generallanguage/مطعم-بيروت'],
+ [5,'حَجْزُ مَوْعِدٍ طِبِّيٍّ','預約看診','bc','6200577190001','generallanguage/حجز-موعد-طبي'],
+ [6,'تَذْكِرَةُ سَفَرٍ','旅行車票／機票','bc','6200576061001','generallanguage/تذكرة-سفر'],
+ [6,'المَسْجِدُ البِلَّوْرِيُّ في ماليزيا','馬來西亞水晶清真寺','bc','6200612249001','languageofmedia/المسجد-البلوري-في-ماليزيا'],
+ [7,'فِي مَكْتَبِ الجَوازَات','在護照辦公室','bc','6200577189001','generallanguage/في-مكتب-الجوازات'],
+ [7,'فِي الْفُنْدُق','在飯店','bc','6200577365001','languageofmedia/في-الفندق-1'],
+ [9,'سُوقُ النِّساءِ في مَدِينَةِ بارتن التُّرْكيَّة','土耳其巴爾滕的婦女市集','yt','7jjU_pxd4ns','articles/pages/21968'],
+ [10,'قِصَصٌ تَعْلِيمِيَّةٌ لِلأَطْفالِ','兒童教育故事','bc','6200618985001','languageofmedia/قصص-تعليمية-للأطفال'],
+ [11,'ما سِرُّ البُحَيْرَةِ الوَرْدِيَّةِ في المَكْسِيك؟','墨西哥粉紅湖的祕密','bc','6200613976001','languageofmedia/ما-سر-البحيرة-الوردية-في-المكسيك'],
+ [12,'لِماذا أصْبَحَ الأوَّلُ مِنْ مايُو عِيدًا لِلْعُمّالِ؟','五一為何成為勞動節？','bc','6200616286001','languageofmedia/لماذا-أصبح-الأول-من-مايو-عيدا-للعمال'],
+ [13,'جَوْلَةٌ في مَلاعِبِ كَأْسِ العالَمِ بِدَوْلَةِ قَطَر','卡達世足賽球場巡禮','yt','e8no7yNYXls','articles/pages/21995'],
+ [14,'أزهار على أبواب القدس','耶路撒冷城門的花','bc','6237879816001','articles/pages/21786'],
+ [15,'قِطَّةُ آيا صُوفيا.. ما قِصَّتُها؟','聖索菲亞的貓有什麼故事？','bc','6200657156001','languageofmedia/قطة-آيا-صوفيا-ما-قصتها'],
+ [17,'السِّياحَةُ بِالْـمَنازِلِ المُتَحَرِّكَةِ','西班牙露營車旅遊','bc','6200654459001','languageofmedia/السياحة-بالمنازل-المتحركة-في-إسبانيا'],
+ [18,'ابكي على شام الهوى','歌曲：為摯愛的大馬士革而哭','yt','eY3zg6RCYks',null]
+].map(([w,ar,zh,type,id,path])=>({w,ar,zh,type,id,src:path?AJ+encodeURI(path):'https://www.youtube.com/watch?v='+id}));
+const tr=u=>u.startsWith(AJ)?u.replace('https://learning.aljazeera.net/','https://learning-aljazeera-net.translate.goog/')+'?_x_tr_sl=ar&_x_tr_tl=zh-TW&_x_tr_hl=zh-TW':'https://translate.google.com/?sl=ar&tl=zh-TW';
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+$('list').innerHTML=items.map((x,i)=>`<li id="it${i}"><div class="row" data-i="${i}"><span class="wk">第${x.w}週</span><div class="t"><div class="ar" lang="ar">${esc(x.ar)}</div><div class="zh">${esc(x.zh)}</div></div></div>
+<details><summary>文稿與翻譯</summary>${x.src.startsWith(AJ)
+ ?`<a href="${esc(x.src)}" target="_blank" rel="noopener">阿拉伯文稿＋單字（原頁）</a><a href="${esc(tr(x.src))}" target="_blank" rel="noopener">中文翻譯（Google 翻譯原頁）</a>`
+ :`<a href="${esc(x.src)}" target="_blank" rel="noopener">在 YouTube 開啟</a>`}</details></li>`).join('');
+
+let cur=-1,left=1,bc=null,yt=null,ytReady=false,pendingYt=null;
+const store=(k,v)=>{try{v===undefined?v=localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){}return v};
+if(store('ar2rate'))$('rate').value=store('ar2rate');
+if(store('ar2rep'))$('rep').value=store('ar2rep');
+const rate=()=>+$('rate').value, reps=()=>+$('rep').value;
+const say=t=>$('status').textContent=t;
+
+function play(i){
+  if(i<0||i>=items.length){say('全部播放完畢 🎉');return}
+  cur=i;left=reps();store('ar2pos',i);
+  const x=items[i];
+  document.querySelectorAll('li.on').forEach(e=>e.classList.remove('on'));
+  $('it'+i).classList.add('on');$('it'+i).scrollIntoView({block:'nearest',behavior:'smooth'});
+  $('nowAr').textContent=x.ar;$('nowZh').textContent=`第 ${x.w} 週 · ${x.zh}（${i+1}/${items.length}）`;
+  if(x.type==='bc'){
+    if(yt&&ytReady)yt.pauseVideo();
+    $('yt').classList.add('hide');document.querySelector('#bc').classList.remove('hide');
+    if(!bc){
+      if(typeof videojs==='undefined'&&performance.now()>15000){say('連不上半島電視台的影片伺服器（Brightcove），這段先跳過。可按下方「文稿與翻譯」到原頁收聽，或換網路再試。');return setTimeout(()=>{if(cur===i)play(i+1)},4000)}
+      say('播放器載入中…');return setTimeout(()=>{if(cur===i)play(i)},700)}
+    bc.catalog.getVideo(x.id,(err,v)=>{if(err){say('這段影片載入失敗，跳到下一段');return setTimeout(()=>play(i+1),1500)}
+      bc.catalog.load(v);bc.one('loadedmetadata',()=>bc.playbackRate(rate()));const p=bc.play();p&&p.catch(()=>say('瀏覽器擋下自動播放，請按畫面上的播放鍵'));});
+  }else{
+    if(bc)bc.pause();
+    document.querySelector('#bc').classList.add('hide');$('yt').classList.remove('hide');
+    if(!ytReady){pendingYt=x.id;say('YouTube 載入中…');return}
+    yt.loadVideoById(x.id);yt.setPlaybackRate(rate());
+  }
+  want=true;meta(x,i);
+  say(reps()===0?'本段無限重複':`本段播放 ${reps()} 次`);
+}
+let want=false;
+const ms=navigator.mediaSession;
+function meta(x,i){if(!ms||!window.MediaMetadata)return;try{ms.metadata=new MediaMetadata({title:x.ar,artist:`第 ${x.w} 週 · ${x.zh}`,album:`阿拉伯語聽力（二）${i+1}/${items.length}`})}catch(e){}}
+function resume(){const x=items[cur];if(!x||!want)return;try{if(x.type==='bc'&&bc&&bc.paused())bc.play()?.catch(()=>{});if(x.type==='yt'&&ytReady&&yt.getPlayerState()===2)yt.playVideo()}catch(e){}}
+function pause(){want=false;const x=items[cur];if(!x)return;if(x.type==='bc'&&bc)bc.pause();if(x.type==='yt'&&ytReady)yt.pauseVideo()}
+if(ms){const h=(a,f)=>{try{ms.setActionHandler(a,f)}catch(e){}};
+ h('play',()=>{want=true;cur<0?play(+(store('ar2pos')||0)):resume()});h('pause',pause);
+ h('previoustrack',()=>play(Math.max(0,cur-1)));h('nexttrack',()=>play(cur+1));}
+document.addEventListener('visibilitychange',()=>{setTimeout(resume,300)});
+function ended(){
+  if(reps()===0||--left>0){say(reps()===0?'無限重複中':`重播，還剩 ${left} 次`);return replay(true)}
+  play(cur+1);
+}
+function replay(keep){const x=items[cur];if(!x)return;if(!keep)left=reps()||1;
+  if(x.type==='bc'){bc.currentTime(0);bc.play()}else{yt.seekTo(0);yt.playVideo()}}
+
+const bcInit=()=>{if(typeof videojs==='undefined')return false;videojs.getPlayer('bc').ready(function(){bc=this;bc.on('ended',ended);bc.on('pause',()=>{if(document.hidden&&want&&!bc.ended())setTimeout(resume,200)})});return true};
+if(!bcInit())addEventListener('load',bcInit);
+window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{playerVars:{rel:0,playsinline:1},events:{
+  onReady:()=>{ytReady=true;if(pendingYt){yt.loadVideoById(pendingYt);yt.setPlaybackRate(rate());pendingYt=null}},
+  onStateChange:e=>{if(e.data===YT.PlayerState.ENDED)ended();if(e.data===YT.PlayerState.PLAYING)yt.setPlaybackRate(rate())}}})};
+
+$('list').addEventListener('click',e=>{const r=e.target.closest('.row');if(r)play(+r.dataset.i)});
+$('playAll').onclick=()=>play(0);
+$('prev').onclick=()=>play(Math.max(0,cur-1));
+$('next').onclick=()=>play(cur+1);
+$('again').onclick=()=>replay(false);
+$('toggle').onclick=()=>{const x=items[cur];if(!x)return play(+(store('ar2pos')||0));
+  const playing=x.type==='bc'?(bc&&!bc.paused()):(ytReady&&yt.getPlayerState()===1);
+  if(playing)pause();else{want=true;resume()}};
+$('rate').onchange=()=>{store('ar2rate',$('rate').value);if(bc)bc.playbackRate(rate());if(ytReady)yt.setPlaybackRate(rate())};
+$('rep').onchange=()=>{store('ar2rep',$('rep').value);left=reps()};
+const last=store('ar2pos');if(last){$('nowZh').textContent=`上次聽到第 ${+last+1} 段，按「⏯」從那裡繼續，或按「從頭播放」`}
+}
+</script>
+<script async src="https://www.youtube.com/iframe_api"></script>
+<script async src="https://players.brightcove.net/5791558987001/mr3Tae5Qo_default/index.min.js"></script>
+</body>
+</html>
